@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วันครบรอบของเรา 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-start: #667eea;
+            --primary-end: #764ba2;
+            --secondary-start: #f093fb;
+            --secondary-end: #f5576c;
+            --accent-start: #ffecd2;
+            --accent-end: #fcb69f;
+            --text-primary: #d63384;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.5s ease;
+        }
+
+        /* พื้นหลังหัวใจลอย */
+        .heart {
+            position: absolute;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.25);
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+            max-width: 550px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            font-size: 1.8em;
+            margin-bottom: 8px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #6c757d;
+            font-size: 0.95em;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .time-box {
+            background: linear-gradient(135deg, var(--secondary-start) 0%, var(--secondary-end) 100%);
+            padding: 18px 10px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+
+        .time-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .time-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: white;
+            display: block;
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.95);
+            margin-top: 8px;
+            display: block;
+            font-weight: 400;
+        }
+
+        .love-message {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe5ec 100%);
+            padding: 18px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 1em;
+            color: #6c2e00;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heart-icon {
+            font-size: 2.5em;
+            text-align: center;
+            margin: 15px 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.15);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        .quote-text {
+            color: #6c757d;
+            font-size: 0.9em;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .game-button {
+            background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1em;
+            font-family: 'Sarabun', sans-serif;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .game-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .game-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* เกม */
+        .game-container {
+            display: none;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px dashed #e9ecef;
+        }
+
+        .game-container.active {
+            display: block;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .game-title {
+            font-size: 1.3em;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            font-size: 0.9em;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .memory-card:hover:not(.flipped):not(.matched) {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped,
+        .memory-card.matched {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card .front,
+        .memory-card .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .memory-card .front {
+            background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+            color: white;
+            font-size: 1.5em;
+        }
+
+        .memory-card .back {
+            background: white;
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .win-message {
+            background: linear-gradient(135deg, var(--secondary-start) 0%, var(--secondary-end) 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 15px;
+            font-size: 1.05em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .win-message.show {
+            display: block;
+            animation: bounce 0.5s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .reset-button {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 0.95em;
+            font-family: 'Sarabun', sans-serif;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .reset-button:hover {
+            background: #5a6268;
+            transform: scale(1.02);
+        }
+
+        /* Theme Selector */
+        .theme-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            font-size: 1.5em;
+            transition: all 0.3s;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+        }
+
+        .theme-options {
+            display: none;
+            position: absolute;
+            top: 60px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            min-width: 250px;
+        }
+
+        .theme-options.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .theme-options h3 {
+            font-size: 1.1em;
+            color: #495057;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .theme-option {
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .theme-option:hover {
+            transform: scale(1.05);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-option.active {
+            border-color: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-purple {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .theme-pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .theme-sunset {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);
+            color: white;
+        }
+
+        .theme-ocean {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .theme-rose {
+            background: linear-gradient(135deg, #f857a6 0%, #ff5858 100%);
+            color: white;
+        }
+
+        .theme-lavender {
+            background: linear-gradient(135deg, #c471f5 0%, #fa71cd 100%);
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .theme-selector {
+                top: 10px;
+                right: 10px;
+            }
+
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3em;
+                padding: 10px;
+            }
+
+            .theme-options {
+                min-width: 200px;
+                padding: 15px;
+            }
+
+            .theme-grid {
+                gap: 10px;
+            }
+
+            .theme-option {
+                padding: 12px;
+                font-size: 0.85em;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .countdown {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .time-value {
+                font-size: 1.8em;
+            }
+
+            .time-label {
+                font-size: 0.8em;
+            }
+
+            .card-grid {
+                gap: 8px;
+            }
+
+            .memory-card {
+                font-size: 1.5em;
+            }
+
+            .memory-card .front {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Selector -->
+    <div class="theme-selector">
+        <button class="theme-toggle" onclick="toggleThemeMenu()">🎨</button>
+        <div class="theme-options" id="themeOptions">
+            <h3>เลือกธีมสี</h3>
+            <div class="theme-grid">
+                <div class="theme-option theme-purple active" onclick="changeTheme('purple')">
+                    ม่วงโรแมนติก
+                </div>
+                <div class="theme-option theme-pink" onclick="changeTheme('pink')">
+                    ชมพูหวาน
+                </div>
+                <div class="theme-option theme-sunset" onclick="changeTheme('sunset')">
+                    พระอาทิตย์
+                </div>
+                <div class="theme-option theme-ocean" onclick="changeTheme('ocean')">
+                    ท้องทะเล
+                </div>
+                <div class="theme-option theme-rose" onclick="changeTheme('rose')">
+                    กุหลาบแดง
+                </div>
+                <div class="theme-option theme-lavender" onclick="changeTheme('lavender')">
+                    ลาเวนเดอร์
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>💖 วันครบรอบของเรา</h1>
+        <p class="subtitle">เวลาที่อยู่ด้วยกัน</p>
+
+        <div class="countdown" id="countdown">
+            <div class="time-box">
+                <span class="time-value" id="years">0</span>
+                <span class="time-label">ปี</span>
+            </div>
+            <div class="time-box">
+                <span class="time-value" id="months">0</span>
+                <span class="time-label">เดือน</span>
+            </div>
+            <div class="time-box">
+                <span class="time-value" id="days">0</span>
+                <span class="time-label">วัน</span>
+            </div>
+            <div class="time-box">
+                <span class="time-value" id="hours">0</span>
+                <span class="time-label">ชั่วโมง</span>
+            </div>
+        </div>
+
+        <div class="love-message" id="message">
+            รักอ้วนมากทุกวินาที💕
+        </div>
+
+        <div class="heart-icon">❤️</div>
+
+        <div class="quote-text">
+            ทุกวินาทีที่ได้อยู่เคียงข้างพี่เดียร์<br>
+            คือความสุขที่มีค่าที่สุดในชีวิต 🌹
+        </div>
+
+        <button class="game-button" onclick="toggleGame()">
+            🎮 เล่นเกมจับคู่หัวใจกันไหม
+        </button>
+
+        <div class="game-container" id="gameContainer">
+            <div class="game-title">🎯 จับคู่หัวใจแห่งความรัก</div>
+            
+            <div class="game-stats">
+                <div>🎯 คู่ที่จับได้: <span id="pairs">0</span>/8</div>
+                <div>🔄 จำนวนครั้ง: <span id="moves">0</span></div>
+            </div>
+
+            <div class="card-grid" id="cardGrid"></div>
+
+            <div class="win-message" id="winMessage">
+                🎉 เก่งมาก! จับคู่ครบแล้ว! 💕<br>
+                รักกันแบบนี้ตลอดไปนะ 🥰
+            </div>
+
+            <button class="reset-button" onclick="resetGame()">🔄 เล่นใหม่</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== Theme Switcher =====
+        const themes = {
+            purple: {
+                primaryStart: '#667eea',
+                primaryEnd: '#764ba2',
+                secondaryStart: '#f093fb',
+                secondaryEnd: '#f5576c',
+                accentStart: '#ffecd2',
+                accentEnd: '#fcb69f',
+                textPrimary: '#d63384'
+            },
+            pink: {
+                primaryStart: '#f093fb',
+                primaryEnd: '#f5576c',
+                secondaryStart: '#ff9a9e',
+                secondaryEnd: '#fecfef',
+                accentStart: '#fff0f3',
+                accentEnd: '#ffe8ec',
+                textPrimary: '#e91e63'
+            },
+            sunset: {
+                primaryStart: '#ff9a56',
+                primaryEnd: '#ff6a88',
+                secondaryStart: '#ffa751',
+                secondaryEnd: '#ffe259',
+                accentStart: '#fff3e0',
+                accentEnd: '#ffe0b2',
+                textPrimary: '#ff6347'
+            },
+            ocean: {
+                primaryStart: '#4facfe',
+                primaryEnd: '#00f2fe',
+                secondaryStart: '#43e97b',
+                secondaryEnd: '#38f9d7',
+                accentStart: '#e0f7fa',
+                accentEnd: '#b2ebf2',
+                textPrimary: '#0288d1'
+            },
+            rose: {
+                primaryStart: '#f857a6',
+                primaryEnd: '#ff5858',
+                secondaryStart: '#ff6b9d',
+                secondaryEnd: '#ffc371',
+                accentStart: '#ffe0ec',
+                accentEnd: '#ffd6e7',
+                textPrimary: '#c2185b'
+            },
+            lavender: {
+                primaryStart: '#c471f5',
+                primaryEnd: '#fa71cd',
+                secondaryStart: '#e0c3fc',
+                secondaryEnd: '#8ec5fc',
+                accentStart: '#f3e7f9',
+                accentEnd: '#e8d5f7',
+                textPrimary: '#9c27b0'
+            }
+        };
+
+        // โหลดธีมที่บันทึกไว้
+        const savedTheme = localStorage.getItem('selectedTheme') || 'purple';
+        changeTheme(savedTheme);
+
+        function toggleThemeMenu() {
+            const themeOptions = document.getElementById('themeOptions');
+            themeOptions.classList.toggle('show');
+        }
+
+        function changeTheme(themeName) {
+            const theme = themes[themeName];
+            const root = document.documentElement;
+
+            root.style.setProperty('--primary-start', theme.primaryStart);
+            root.style.setProperty('--primary-end', theme.primaryEnd);
+            root.style.setProperty('--secondary-start', theme.secondaryStart);
+            root.style.setProperty('--secondary-end', theme.secondaryEnd);
+            root.style.setProperty('--accent-start', theme.accentStart);
+            root.style.setProperty('--accent-end', theme.accentEnd);
+            root.style.setProperty('--text-primary', theme.textPrimary);
+
+            // บันทึกธีม
+            localStorage.setItem('selectedTheme', themeName);
+
+            // อัพเดท active class
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector(`.theme-${themeName}`).classList.add('active');
+
+            // ปิดเมนู
+            setTimeout(() => {
+                document.getElementById('themeOptions').classList.remove('show');
+            }, 300);
+        }
+
+        // ปิดเมนูเมื่อคลิกข้างนอก
+        document.addEventListener('click', function(event) {
+            const themeSelector = document.querySelector('.theme-selector');
+            const themeOptions = document.getElementById('themeOptions');
+            
+            if (!themeSelector.contains(event.target)) {
+                themeOptions.classList.remove('show');
+            }
+        });
+
+        // สร้างหัวใจลอยในพื้นหลัง
+        function createFloatingHearts() {
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💘'];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDelay = Math.random() * 3 + 's';
+                    heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 10000);
+                }, i * 500);
+            }
+        }
+
+        setInterval(createFloatingHearts, 10000);
+        createFloatingHearts();
+
+        // ข้อความรัก
+        const loveMessages = [
+            "รักอ้วนมากทุกวินาที💕",
+            "ขอบคุณที่เข้ามาในชีวิต ✨",
+            "อ้วนคือทุกสิ่งที่เค้ารักก 💖",
+            "ทุกวันกับอ้วนคือวันพิเศษ 🌹",
+            "ขอให้เราอยู่ด้วยกันไปนานๆ นะ 💑",
+            "รักอ้วนทุกวัน ทุกชั่วโมง ทุกนาที 💗"
+        ];
+
+        const messageElement = document.getElementById('message');
+
+        // วันที่เริ่มต้นความรัก - 10 กุมภาพันธ์ 2025
+        const ANNIVERSARY_DATE = new Date('2025-02-10');
+
+        function updateCountdown() {
+            const now = new Date();
+            
+            // คำนวณความแตกต่าง
+            let years = now.getFullYear() - ANNIVERSARY_DATE.getFullYear();
+            let months = now.getMonth() - ANNIVERSARY_DATE.getMonth();
+            let days = now.getDate() - ANNIVERSARY_DATE.getDate();
+            let hours = now.getHours() - ANNIVERSARY_DATE.getHours();
+
+            // ปรับค่าถ้าติดลบ
+            if (hours < 0) {
+                hours += 24;
+                days--;
+            }
+            if (days < 0) {
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+                months--;
+            }
+            if (months < 0) {
+                months += 12;
+                years--;
+            }
+
+            document.getElementById('years').textContent = years;
+            document.getElementById('months').textContent = months;
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+
+            // แสดงข้อความรักแบบสุ่ม
+            const randomMessage = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+            messageElement.textContent = randomMessage;
+        }
+
+        // อัพเดททุกวินาที
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // เปลี่ยนข้อความทุก 5 วินาที
+        setInterval(() => {
+            const randomMessage = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+            messageElement.textContent = randomMessage;
+        }, 5000);
+
+        // ===== เกมจับคู่หัวใจ =====
+        const emojis = ['❤️', '💕', '💖', '💗', '💝', '💘', '💓', '💞'];
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let canFlip = true;
+
+        function toggleGame() {
+            const gameContainer = document.getElementById('gameContainer');
+            gameContainer.classList.toggle('active');
+            if (gameContainer.classList.contains('active') && cards.length === 0) {
+                initGame();
+            }
+        }
+
+        function initGame() {
+            const cardGrid = document.getElementById('cardGrid');
+            cardGrid.innerHTML = '';
+            cards = [];
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            canFlip = true;
+            
+            document.getElementById('pairs').textContent = '0';
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('winMessage').classList.remove('show');
+
+            // สร้างคู่การ์ด
+            const cardPairs = [...emojis, ...emojis];
+            
+            // สลับตำแหน่ง
+            cardPairs.sort(() => Math.random() - 0.5);
+
+            // สร้างการ์ด
+            cardPairs.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+                
+                card.innerHTML = `
+                    <div class="front">💝</div>
+                    <div class="back">${emoji}</div>
+                `;
+                
+                card.addEventListener('click', () => flipCard(card));
+                cardGrid.appendChild(card);
+                cards.push(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched')) {
+                return;
+            }
+
+            card.classList.add('flipped');
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                canFlip = false;
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const match = card1.dataset.emoji === card2.dataset.emoji;
+
+            setTimeout(() => {
+                if (match) {
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    matchedPairs++;
+                    document.getElementById('pairs').textContent = matchedPairs;
+
+                    // ชนะเกม
+                    if (matchedPairs === 8) {
+                        setTimeout(() => {
+                            document.getElementById('winMessage').classList.add('show');
+                            createConfetti();
+                        }, 500);
+                    }
+                } else {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                }
+
+                flippedCards = [];
+                canFlip = true;
+            }, 1000);
+        }
+
+        function resetGame() {
+            initGame();
+        }
+
+        // คอนเฟตตี้เมื่อชนะ
+        function createConfetti() {
+            const confettiEmojis = ['🎉', '💖', '✨', '🌟', '💕', '🎊', '💝'];
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'heart';
+                    confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.fontSize = (20 + Math.random() * 15) + 'px';
+                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
